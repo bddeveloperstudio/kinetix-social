@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetix Social — BD developer studio.com</title>
+  <link rel="stylesheet" href="theme.css" />
+  <link rel="stylesheet" href="layout.css" />
+</head>
+<body>
+
+  <!-- 24-Hour Security Lockdown Screen (Unauthorized / Violation Attempts) -->
+  <div id="lockdownScreen" class="lockdown-overlay hidden" role="alertdialog" aria-modal="true">
+    <div class="lockdown-card">
+      <div class="lockdown-badge">SECURITY LOCKDOWN • 24H</div>
+      <h2 id="lockdownTitle">সিস্টেম ২৪ ঘণ্টার জন্য প্রাইভেট লকডাউনে আছে</h2>
+      <p id="lockdownReason" class="muted-text">
+        অননুমোদিত প্রবেশ বা নিয়ম ভঙ্গের চেষ্টা শনাক্ত হওয়ায় সাইট সাময়িকভাবে প্রাইভেট মোডে রাখা হয়েছে।
+      </p>
+      <div id="lockdownTimer" class="timer-box"></div>
+      <p class="tiny-note">BD developer studio.com • Strict Security Shield</p>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand-area">
+      <span class="brand-title">Kinetix Social</span>
+      <span class="studio-tag">BD developer studio.com</span>
+      <span id="accountBadge" class="pill-badge">Verified</span>
+    </div>
+
+    <nav class="nav-tabs" aria-label="Primary Navigation">
+      <button type="button" class="nav-btn active" data-view="hubView" onclick="switchView('hubView')">Home</button>
+      <button type="button" class="nav-btn" data-view="feedView" onclick="switchView('feedView')">Feed</button>
+      <button type="button" class="nav-btn" data-view="chatView" onclick="switchView('chatView')">Chats</button>
+      <button type="button" class="nav-btn" data-view="aboutView" onclick="switchView('aboutView')">About</button>
+      <button type="button" class="nav-btn" data-view="privacyView" onclick="switchView('privacyView')">Privacy</button>
+    </nav>
+
+    <div class="header-tools">
+      <select id="langSelect" aria-label="Language" onchange="setLanguage(this.value)">
+        <option value="bn">বাংলা</option>
+        <option value="en">English</option>
+        <option value="hi">हिन्दी</option>
+        <option value="ar">العربية</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+      </select>
+      <button type="button" class="btn-ghost" onclick="logoutSession()">Logout</button>
+    </div>
+  </header>
+
+  <!-- Account Gate & Forgot Password Modal -->
+  <div id="authModal" class="modal-backdrop active" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div id="authLoginBox">
+        <h2>অ্যাকাউন্ট লগইন / রেজিস্ট্রেশন</h2>
+        <p class="muted-text">একবার লগইন করলে সেশন সেভ থাকবে; বারবার লগইন করতে হবে না।</p>
+
+        <div class="rule-box">
+          <strong>শর্তাবলি ও কঠোর নিরাপত্তা:</strong>
+          <ul>
+            <li>শুধু অ্যাকাউন্টধারী ইউজাররাই ভেতরে প্রবেশ করতে পারবেন।</li>
+            <li>শুধু লেখা ও ছবি পোস্ট করা যাবে (ভিডিও নেই)।</li>
+            <li>খারাপ কথা লিখলে <strong>২৪ ঘণ্টার অটো ব্লক</strong> হবে; সন্দেহজনক/অননুমোদিত চেষ্টায় ২৪ ঘণ্টার প্রাইভেট লকডাউন সক্রিয় হতে পারে।</li>
+          </ul>
+        </div>
+
+        <div class="field-group">
+          <label for="userNameInput">নাম</label>
+          <input id="userNameInput" type="text" maxlength="40" autocomplete="name" placeholder="আপনার নাম" />
+        </div>
+
+        <div class="field-group">
+          <label for="userEmailInput">ইমেইল</label>
+          <input id="userEmailInput" type="email" maxlength="80" autocomplete="email" placeholder="you@example.com" />
+        </div>
+
+        <div class="field-group">
+          <label for="userPassInput">পাসওয়ার্ড</label>
+          <input id="userPassInput" type="password" maxlength="64" autocomplete="current-password" placeholder="কমপক্ষে ৬ অক্ষর" />
+        </div>
+
+        <label class="checkbox-line">
+          <input id="acceptTermsBox" type="checkbox" />
+          <span>আমি নিয়ম, শর্ত ও ২৪ ঘণ্টার অটো-ব্লক নীতিতে সম্মত আছি।</span>
+        </label>
+
+        <button type="button" class="btn-vibrant full-width" onclick="submitLoginForm()">প্রবেশ করুন</button>
+        <button type="button" class="link-btn" onclick="showResetView(true)">Forgot Password?</button>
+      </div>
+
+      <div id="authResetBox" class="hidden">
+        <h2>পাসওয়ার্ড রিসেট</h2>
+        <p class="muted-text">আপনার রেজিস্টার্ড ইমেইল দিন; পাসওয়ার্ড রিসেট নির্দেশনা পাঠানো হবে।</p>
+
+        <div class="field-group">
+          <label for="resetEmailInput">রেজিস্টার্ড ইমেইল</label>
+          <input id="resetEmailInput" type="email" maxlength="80" placeholder="you@example.com" />
+        </div>
+
+        <div id="resetFeedback" class="notice-box hidden"></div>
+
+        <button type="button" class="btn-vibrant full-width" onclick="submitPasswordReset()">রিসেট নির্দেশনা পাঠান</button>
+        <button type="button" class="link-btn" onclick="showResetView(false)">লগইনে ফিরে যান</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 24h User Ban Banner -->
+  <div id="userBanBanner" class="ban-strip hidden">
+    <strong>২৪ ঘণ্টার ব্লক সক্রিয়:</strong>
+    <span id="userBanTimer"></span>
+  </div>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <!-- Home & Settings Hub -->
+    <section id="hubView" class="view-panel active">
+      <div class="card">
+        <h2>Home & Settings Hub</h2>
+        <p id="hubAccountSummary" class="muted-text">অ্যাকাউন্ট তথ্য লোড হচ্ছে...</p>
+        <div class="action-row">
+          <button type="button" class="btn-vibrant" onclick="switchView('feedView')">Feed দেখুন</button>
+          <button type="button" class="btn-ghost" onclick="switchView('chatView')">Chats খুলুন</button>
+          <button type="button" class="btn-ghost" onclick="clearSavedChats()">লোকাল চ্যাট মুছুন</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>সিকিউরিটি ও নীতিমালা</h3>
+        <p class="muted-text">চ্যাট সার্ভারে ৪৮ ঘণ্টা থাকে এবং লোকাল স্টোরেজে সংরক্ষিত হয়। বিস্তারিত জানতে About ও Privacy দেখুন।</p>
+        <div class="action-row">
+          <button type="button" class="btn-ghost" onclick="switchView('aboutView')">About</button>
+          <button type="button" class="btn-ghost" onclick="switchView('privacyView')">Privacy Policy</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feed (Text + Image + Company Ads) -->
+    <section id="feedView" class="view-panel">
+      <div class="card">
+        <h3>নতুন পোস্ট (শুধু লেখা ও ছবি)</h3>
+        <textarea id="postComposerText" maxlength="600" placeholder="আপনার পোস্ট লিখুন..."></textarea>
+        <div class="composer-row">
+          <input id="postComposerImage" type="url" maxlength="300" placeholder="ছবির লিংক (https://...)" />
+          <button type="button" class="btn-vibrant" onclick="publishFeedPost()">পোস্ট করুন</button>
+        </div>
+      </div>
+      <div id="feedStream"></div>
+    </section>
+
+    <!-- Friends & Messenger Chat -->
+    <section id="chatView" class="view-panel">
+      <div class="chat-grid">
+        <div class="card">
+          <h3>ফ্রেন্ড লিস্ট</h3>
+          <div id="friendListBox"></div>
+        </div>
+
+        <div class="card">
+          <div class="chat-toolbar">
+            <strong id="activeFriendTitle">বন্ধু নির্বাচন করুন</strong>
+            <span class="muted-text">সার্ভারে ৪৮h • লোকাল স্টোরেজে সেভ</span>
+          </div>
+          <div id="messageListBox" class="message-box"></div>
+          <div class="send-row">
+            <input id="chatTextInput" type="text" maxlength="500" placeholder="মেসেজ লিখুন..." onkeydown="if(event.key==='Enter') sendFriendMessage()" />
+            <button type="button" class="btn-vibrant" onclick="sendFriendMessage()">পাঠান</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="aboutView" class="view-panel">
+      <div class="card">
+        <h2>About Kinetix Social</h2>
+        <p class="prose-text">
+          <strong>Kinetix Social</strong> তৈরি করেছে <strong>BD developer studio.com</strong>। এখানে ইউজাররা শুধু লেখা ও ছবি পোস্ট করতে পারেন, ফ্রেন্ডদের সাথে মেসেঞ্জারে কথা বলতে পারেন এবং নিরাপদ ও হালকা পরিবেশে যুক্ত থাকতে পারেন।
+        </p>
+      </div>
+    </section>
+
+    <!-- Privacy Policy -->
+    <section id="privacyView" class="view-panel">
+      <div class="card">
+        <h2>Privacy Policy</h2>
+        <p class="prose-text">
+          • চ্যাট মেসেজ সার্ভারে সর্বোচ্চ <strong>৪৮ ঘণ্টা</strong> থাকে এবং এরপর সার্ভার থেকে ডিলিট হয়ে যায়।<br>
+          • ইউজারের ডিভাইসের <strong>LocalStorage</strong>-এ চ্যাট মেসেজ সংরক্ষিত থাকে।<br>
+          • খারাপ কথা লিখলে ২৪ ঘণ্টার অটো ব্লক এবং অননুমোদিত চেষ্টায় ২৪ ঘণ্টার প্রাইভেট লকডাউন সক্রিয় হতে পারে।
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toastBanner" class="toast-msg"></div>
+
+  <script src="security.js"></script>
+  <script src="i18n.js"></script>
+  <script src="feed.js"></script>
+  <script src="chat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
