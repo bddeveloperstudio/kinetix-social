@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kinetix Social</title>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Poppins:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div id="lockScreen" class="lock-screen hidden">
+  <div class="modal-box">
+    <h3>প্ল্যাটফর্ম আপডেট / লকডাউন চলছে</h3>
+    <p id="lockReasonText" class="mut" style="margin-top:8px;">আপডেট চলছে, কিছুক্ষণ পর আবার চেষ্টা করুন।</p>
+    <p id="lockEtaText" class="mut" style="margin-top:6px;">সম্ভাব্য সময়: ১২ ঘণ্টা বা তার বেশি হতে পারে।</p>
+  </div>
+</div>
+
+<div id="backdrop" class="backdrop hidden" onclick="toggleMenu(false)"></div>
+
+<aside id="sideMenu" class="drawer hidden">
+  <div class="row" style="justify-content:space-between;margin-bottom:10px;">
+    <div><strong id="menuUserName">Guest</strong><div class="sub" id="brandSub">BD developer studio.com</div></div>
+    <button class="icon-btn" onclick="toggleMenu(false)">✕</button>
+  </div>
+
+  <div class="field">
+    <label>ভাষা (Global Language)</label>
+    <select id="langSelect" onchange="setLang(this.value)">
+      <option value="bn">বাংলা (BN)</option>
+      <option value="en">English (EN)</option>
+      <option value="hi">हिन्दी (HI)</option>
+      <option value="ar">العربية (AR)</option>
+      <option value="es">Español (ES)</option>
+      <option value="fr">Français (FR)</option>
+    </select>
+  </div>
+
+  <button class="m-link" onclick="toggleMenu(false);switchTab('profile')">👤 প্রোফাইল ও এডিট</button>
+  <button class="m-link" onclick="toggleMenu(false);switchTab('friends')">👥 ফ্রেন্ডস</button>
+  <button class="m-link" onclick="toggleMenu(false);openInfo('privacy')">🔒 Privacy Policy</button>
+  <button class="m-link" onclick="toggleMenu(false);openInfo('terms')">📜 Terms</button>
+  <button class="m-link" onclick="toggleMenu(false);openInfo('about')">ℹ️ About</button>
+  <button class="m-link" id="authActionBtn" onclick="toggleMenu(false);openSignup()">✨ নতুন অ্যাকাউন্ট / ভেরিফাই</button>
+</aside>
+
+<header class="topbar">
+  <div class="row">
+    <button class="icon-btn" onclick="toggleMenu(true)">☰</button>
+    <div><div class="logo">Kinetix Social</div><div class="sub" id="topBrand">BD developer studio.com</div></div>
+  </div>
+  <div class="row">
+    <button class="icon-btn" onclick="cycleTheme()">🌓</button>
+    <button class="btn btn-s" id="topAuthBtn" onclick="openSignup()">Join</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs">
+    <button class="tab active" id="tab-feed" onclick="switchTab('feed')">Feed</button>
+    <button class="tab" id="tab-friends" onclick="switchTab('friends')">Friends</button>
+    <button class="tab" id="tab-profile" onclick="switchTab('profile')">Profile</button>
+    <button class="tab" id="tab-chat" onclick="switchTab('chat')">Chats</button>
+  </div>
+
+  <!-- FEED -->
+  <section id="view-feed">
+    <div class="card">
+      <textarea id="postText" rows="2" placeholder="What's on your mind?"></textarea>
+      <div class="row" style="margin-top:8px;">
+        <label class="btn btn-s">📷 ছবি <input id="photoInput" type="file" accept="image/*" hidden onchange="pickPhoto(this)" /></label>
+        <label class="btn btn-s">🎬 ভিডিও <input id="videoInput" type="file" accept="video/*" hidden onchange="pickVideo(this)" /></label>
+        <span id="mediaStatus" class="mut">সীমা: ১০ মিনিট</span>
+      </div>
+      <div class="field" style="margin-top:8px;">
+        <label>ফ্রি মিউজিক</label>
+        <select id="musicSelect">
+          <option value="">মিউজিক নেই</option>
+          <option value="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=lofi-study-112191.mp3">Calm Lo-Fi</option>
+          <option value="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946b0939c8.mp3?filename=ambient-piano-124455.mp3">Soft Piano</option>
+          <option value="https://cdn.pixabay.com/download/audio/2023/03/28/audio_27034f5623.mp3?filename=upbeat-corporate-143681.mp3">Upbeat Beat</option>
+        </select>
+      </div>
+      <div class="row" style="justify-content:space-between;margin-top:8px;">
+        <button class="btn btn-s" onclick="addStory()">+ Story</button>
+        <button class="btn btn-p" onclick="createPost()">Post</button>
+      </div>
+    </div>
+
+    <div class="card"><strong>Stories</strong><div id="storyList" class="row" style="margin-top:8px;"></div></div>
+    <div id="feedList"></div>
+  </section>
+
+  <!-- FRIENDS -->
+  <section id="view-friends" class="hidden">
+    <div class="card">
+      <h3>People you may know</h3>
+      <div id="friendsList"></div>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="view-profile" class="hidden">
+    <div class="card">
+      <div class="cover"></div>
+      <div class="pf-head">
+        <div class="av" id="pfAvatar">Z</div>
+        <h3 id="pfName" style="margin-top:6px;">Zakir</h3>
+        <div class="mut" id="pfMeta">Gender: Male • Verified</div>
+        <p id="pfBio" style="margin-top:6px;font-size:.9rem;"></p>
+        <div class="stats">
+          <div class="stat"><strong id="cntPhotos">0</strong><span class="mut">Photos</span></div>
+          <div class="stat"><strong id="cntPosts">0</strong><span class="mut">Posts</span></div>
+          <div class="stat"><strong id="cntReels">0</strong><span class="mut">Reels/Videos</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h4>Edit Profile</h4>
+      <div class="field"><label>First Name</label><input id="edFirst" type="text" /></div>
+      <div class="field"><label>Last Name (পদবি)</label><input id="edLast" type="text" /></div>
+      <div class="field"><label>Bio</label><input id="edBio" type="text" /></div>
+      <div id="locBox" class="field hidden">
+        <button class="btn btn-s" onclick="grabLocation()">📍 Add Location</button>
+        <span id="locText" class="mut"></span>
+      </div>
+      <button class="btn btn-p" onclick="saveProfileEdit()">Save Profile</button>
+    </div>
+  </section>
+
+  <!-- CHATS -->
+  <section id="view-chat" class="hidden">
+    <div class="card">
+      <h3>Chats (48h Server • Local Saved)</h3>
+      <div id="chatBox" style="max-height:240px;overflow-y:auto;margin:10px 0;"></div>
+      <div class="row">
+        <input id="chatInput" type="text" placeholder="মেসেজ লিখুন..." style="flex:1;margin-top:0;" onkeydown="if(event.key==='Enter') sendMsg()" />
+        <button class="btn btn-p" onclick="sendMsg()">Send</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SIGNUP + FACE SCAN MODAL -->
+<div id="authModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="row" style="justify-content:space-between;">
+      <h3>অ্যাকাউন্ট তৈরি ও ফেস ভেরিফিকেশন</h3>
+      <button class="icon-btn" onclick="closeModal('authModal')">✕</button>
+    </div>
+    <div class="field"><label>First Name</label><input id="regFirst" type="text" placeholder="প্রথম নাম" /></div>
+    <div class="field"><label>Last Name (পদবি)</label><input id="regLast" type="text" placeholder="পদবি" /></div>
+    <div class="field"><label>Gmail</label><input id="regEmail" type="email" placeholder="name@gmail.com" /></div>
+    <div class="field"><label>Strong Password (8+ chars, A-z, 0-9)</label><input id="regPass" type="password" placeholder="শক্তিশালী পাসওয়ার্ড" /></div>
+    <div class="field">
+      <label>আইডির লিঙ্গ (Face Scan Match)</label>
+      <select id="regGender">
+        <option value="male">ছেলে (Male)</option>
+        <option value="female">মেয়ে (Female)</option>
+      </select>
+    </div>
+
+    <div class="card" style="padding:10px;">
+      <div class="mut">শেষ ধাপ: ক্যামেরায় ফেস স্ক্যান করে লিঙ্গ মিলিয়ে দেখুন (ফেক আইডি প্রতিরোধ)।</div>
+      <video id="faceCam" autoplay playsinline muted class="hidden"></video>
+      <canvas id="faceSnap" class="hidden"></canvas>
+      <div class="row" style="margin-top:8px;">
+        <button class="btn btn-s" onclick="startFaceCam()">📷 ক্যামেরা চালু</button>
+        <button class="btn btn-p" onclick="scanAndVerifyFace()">✓ ফেস স্ক্যান ও ভেরিফাই</button>
+      </div>
+      <div id="faceResult" class="mut" style="margin-top:6px;">ভেরিফিকেশন বাকি আছে।</div>
+    </div>
+  </div>
+</div>
+
+<!-- POLICY / TERMS / ABOUT MODAL -->
+<div id="infoModal" class="modal hidden">
+  <div class="modal-box">
+    <div class="row" style="justify-content:space-between;">
+      <h3 id="infoTitle">Info</h3>
+      <button class="icon-btn" onclick="closeModal('infoModal')">✕</button>
+    </div>
+    <p id="infoBody" class="mut" style="margin-top:10px;white-space:pre-line;"></p>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+<script type="module" src="firebase.js"></script>
+</body>
+</html>
