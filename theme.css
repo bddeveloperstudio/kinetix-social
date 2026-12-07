@@ -1,0 +1,28 @@
+:root,
+html[data-theme="dark"] {
+  --bg: #070b14;
+  --card: #0f172a;
+  --elev: #162036;
+  --txt: #f8fafc;
+  --mut: #94a3b8;
+  --bdr: rgba(56, 189, 248, 0.16);
+  --acc: #14b8a6;
+  --acc2: #8b5cf6;
+  --warn: #f59e0b;
+  --danger: #ef4444;
+  --grad: linear-gradient(135deg, #0d9488, #2563eb, #8b5cf6);
+}
+
+html[data-theme="light"] {
+  --bg: #eef2f6;
+  --card: #ffffff;
+  --elev: #e2e8f0;
+  --txt: #0f172a;
+  --mut: #475569;
+  --bdr: rgba(15, 23, 42, 0.12);
+  --acc: #0f766e;
+  --acc2: #7c3aed;
+  --warn: #d97706;
+  --danger: #dc2626;
+  --grad: linear-gradient(135deg, #0f766e, #1d4ed8, #7c3aed);
+}
