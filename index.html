@@ -32,7 +32,7 @@
 
 <aside id="sideMenu" class="drawer hidden">
   <div class="row" style="justify-content:space-between;margin-bottom:10px;">
-    <div><strong id="menuUserName">Zakir Hussain</strong><div class="sub" id="brandSub">BD developer studio.com</div></div>
+    <div><strong id="menuUserName">Zakir Hussain</strong><div class="sub" id="brandSub">BD developer.com</div></div>
     <button type="button" class="icon-btn" onclick="toggleMenu(false)">✕</button>
   </div>
   <div class="field">
@@ -52,7 +52,7 @@
 <header class="topbar">
   <div class="row">
     <button type="button" class="icon-btn" onclick="toggleMenu(true)">☰</button>
-    <div><div class="brand">Kinetix Social</div><div class="sub" id="topBrand">BD developer studio.com</div></div>
+    <div><div class="brand">Kinetix Social</div><div class="sub" id="topBrand">BD developer.com</div></div>
   </div>
   <div class="row">
     <button type="button" class="icon-btn" onclick="cycleTheme()">🌓</button>
@@ -107,7 +107,7 @@
       <div style="padding:0 10px 10px;">
         <div id="pfAvatar" class="av-lg">Z</div>
         <h3 id="pfName" style="margin-top:6px;">Zakir Hussain</h3>
-        <div class="mut" id="pfHandle">@zakir • Verified</div>
+        <div class="mut" id="pfHandle">@zakir</div>
         <p id="pfBio" style="margin-top:6px;font-size:.9rem;"></p>
         <div class="stats">
           <div class="stat"><strong id="cntPhotos">0</strong><span class="mut" data-i18n="statPhotos">Photos</span></div>
@@ -249,13 +249,9 @@
     <div id="step-birth" class="hidden"><div class="field"><label>Birthday</label><input id="regBirth" type="date" /></div><button type="button" class="btn btn-p" onclick="goStep('gender')">Next</button></div>
     <div id="step-gender" class="hidden"><div class="field"><label>Gender</label><select id="regGender"><option value="male">Male</option><option value="female">Female</option></select></div><button type="button" class="btn btn-p" onclick="goStep('contact')">Next</button></div>
     <div id="step-contact" class="hidden"><div class="field"><label>Gmail / Mobile</label><input id="regContact" type="text" /></div><button type="button" class="btn btn-p" onclick="goStep('password')">Next</button></div>
-    <div id="step-password" class="hidden"><div class="field"><label>Strong Password (8+ chars, A-z, 0-9)</label><input id="regPass" type="password" /></div><button type="button" class="btn btn-p" onclick="goStep('face')">Next: Face Scan</button></div>
-    <div id="step-face" class="hidden">
-      <p class="mut">ক্যামেরা চালু হবে—ফেস স্ক্যান ক্যাপচার করে যাচাই সম্পন্ন করুন।</p>
-      <video id="faceCam" autoplay playsinline muted></video><canvas id="faceCanvas" class="hidden"></canvas>
-      <div id="faceStatus" class="mut" style="margin-top:6px;">ক্যামেরা প্রস্তুত হচ্ছে...</div>
-      <label class="row mut" style="margin-top:6px;"><input type="checkbox" id="faceConsentCb" style="width:auto;" /><span>আমি নিশ্চিত করছি যে এটি আমার নিজের ফেস এবং সিলেক্ট করা জেন্ডারের সাথে সামঞ্জস্যপূর্ণ।</span></label>
-      <button type="button" class="btn btn-p" style="margin-top:8px;" onclick="verifyAndSubmitAccount()">Verify & Create Account</button>
+    <div id="step-password" class="hidden">
+      <div class="field"><label>Strong Password (8+ chars, A-z, 0-9)</label><input id="regPass" type="password" /></div>
+      <button type="button" class="btn btn-p" style="margin-top:8px;" onclick="createAccountDirect()">Create Account</button>
     </div>
   </div>
 </div>
@@ -278,6 +274,8 @@
 <div id="toast" class="toast"></div>
 <script src="i18n-geo.js"></script>
 <script src="app.js"></script>
+<script src="auth-cam.js"></script>
+<script src="page-monetize.js"></script>
 <script src="features.js"></script>
 </body>
 </html>
